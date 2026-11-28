@@ -77,7 +77,7 @@
     var lang = "it";
     try { if (localStorage.getItem("manna-lang") === "en") lang = "en"; } catch (e) {}
     var T = lang === "en"
-      ? { q: "First time here today?", s: "Welcome! Tell us a little about yourself — it takes a minute.", b: "Click here", x: "Close" }
+      ? { q: "First time here today?", s: "Welcome! Please tell us a little about yourself — it takes a minute.", b: "Click here", x: "Close" }
       : { q: "Sei qui per la prima volta?", s: "Benvenuto! Raccontaci qualcosa di te — basta un minuto.", b: "Clicca qui", x: "Chiudi" };
     var bar = document.createElement("aside");
     bar.setAttribute("aria-label", T.q);
