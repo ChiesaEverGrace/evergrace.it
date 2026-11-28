@@ -233,7 +233,7 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
     <p class="eyebrow" data-t="vidEyebrow">Da ascoltare</p>
     <h2 data-t="vidH">Le ultime predicazioni</h2>
     <ul class="vids" id="vidList"></ul>
-    <p class="empty" id="vidEmpty" data-t="vidEmpty">Le prime predicazioni saranno qui dopo il culto del 25 ottobre. Nel frattempo, il devozionale quotidiano è già online.</p>
+    <p class="empty" id="vidEmpty" data-t="vidEmpty" hidden>Le predicazioni della domenica saranno qui.</p>
     <a class="more" id="vidSub" target="_blank" rel="noopener" data-t="vidSubscribe" hidden>Iscriviti al canale →</a>
   </section>
 
@@ -321,7 +321,9 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
      ---------------------------------------------------------------- */
   var LINKS = (window.EG && window.EG.links) || {};
   // Latest messages. Add {id:"YOUTUBE_ID", it:"Titolo", en:"Title", when:"26 ottobre 2026"}.
-  var VIDEOS = [];
+  var VIDEOS = [
+    { id:"C6IlKygvKxc", it:"Speranza", en:"Hope", when:"25.10.2026" }
+  ];
   var FIRST_SERVICE = "2026-10-25T10:30:00+02:00";
 
   var T = {
@@ -340,7 +342,7 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
       tile3b:"Manna per Oggi", tile3s:"Il devozionale quotidiano.",
       tile4b:"Media", tile4s:"Predicazioni, letture e dove seguirci.",
       vidEyebrow:"Da ascoltare", vidH:"Le ultime predicazioni",
-      vidEmpty:"Le prime predicazioni saranno qui dopo il culto del 25 ottobre. Nel frattempo, il devozionale quotidiano è già online.",
+      vidEmpty:"Le predicazioni della domenica saranno qui.",
       vidSubscribe:"Iscriviti al canale →",
       weekEyebrow:"La settimana", weekH:"Quando ci troviamo",
       w1when:"Domenica", w1b:"Culto · 11:00",
@@ -379,7 +381,7 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
       tile3b:"Manna For Today", tile3s:"The daily devotional.",
       tile4b:"Media", tile4s:"Preaching, reading, and where to follow along.",
       vidEyebrow:"Listen", vidH:"Latest messages",
-      vidEmpty:"The first messages will be here after the service on 25 October. In the meantime, the daily devotional is already online.",
+      vidEmpty:"Sunday messages will be here.",
       vidSubscribe:"Subscribe to the channel →",
       weekEyebrow:"The week", weekH:"When we meet",
       w1when:"Sunday", w1b:"Service · 11 am",
