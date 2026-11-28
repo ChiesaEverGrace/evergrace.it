@@ -6,7 +6,7 @@
     instagram: "https://www.instagram.com/chiesaevergrace/",
     facebook:  "",
     youtube:   "https://www.youtube.com/@ChiesaEverGrace",
-    whatsapp:  "https://chat.whatsapp.com/C10IutuesfqBChnIAslSEq"
+    whatsapp:  "https://chat.whatsapp.com/C10IutuesfqBChnIAslSEq?s=qs&p=i&iam=2"
   };
 
   // Email is assembled at run time so harvesters don't find it in the source.
