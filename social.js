@@ -59,6 +59,49 @@
       window.goatcounter.count({ path: "click-" + k, title: location.pathname, event: true });
   }, true);
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
-  else render();
+
+  // Welcome banner: during Sunday service and the Wednesday gathering (Rome time), invite
+  // first-time visitors to fill in the welcome card. Add ?welcome=1 to any URL to preview it.
+  function welcomeBanner() {
+    if (/^\/(benvenuto|grazie)\//.test(location.pathname + "/")) return;
+    try { if (sessionStorage.getItem("eg-welcome-closed")) return; } catch (e) {}
+    var now = new Date(), parts = {};
+    try {
+      new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false })
+        .formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
+    } catch (e) { return; }
+    var mins = (+parts.hour % 24) * 60 + (+parts.minute);
+    var live = (parts.weekday === "Sun" && mins >= 9 * 60 + 30 && mins < 14 * 60) ||
+               (parts.weekday === "Wed" && mins >= 17 * 60 && mins < 21 * 60);
+    if (!live && !/[?&]welcome=1/.test(location.search)) return;
+    var lang = "it";
+    try { if (localStorage.getItem("manna-lang") === "en") lang = "en"; } catch (e) {}
+    var T = lang === "en"
+      ? { q: "First time here today?", s: "Welcome! Tell us a little about yourself — it takes a minute.", b: "Fill in the welcome card", x: "Close" }
+      : { q: "Sei qui per la prima volta?", s: "Benvenuto! Raccontaci qualcosa di te — basta un minuto.", b: "Compila il biglietto", x: "Chiudi" };
+    var bar = document.createElement("aside");
+    bar.setAttribute("aria-label", T.q);
+    bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;max-width:620px;margin:0 auto;" +
+      "display:flex;align-items:center;gap:14px;padding:14px 14px 14px 18px;border-radius:14px;background:#2E5A47;color:#F3EFE7;" +
+      "box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.35";
+    bar.innerHTML =
+      '<div style="flex:1;min-width:0"><b style="display:block;font-family:Lora,Georgia,serif;font-size:17px;font-weight:500;margin-bottom:2px">' + T.q + '</b>' +
+      '<span style="opacity:.85">' + T.s + '</span></div>' +
+      '<a href="/benvenuto/?utm_campaign=banner-' + (parts.weekday === "Wed" ? "mercoledi" : "domenica") + '" data-goatcounter-click="welcome-banner" ' +
+      'style="flex:none;background:#F3EFE7;color:#2E5A47;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:999px;white-space:nowrap">' + T.b + ' →</a>' +
+      '<button type="button" aria-label="' + T.x + '" style="flex:none;background:none;border:0;color:inherit;opacity:.7;font-size:22px;line-height:1;padding:4px;cursor:pointer">×</button>';
+    bar.querySelector("button").addEventListener("click", function () {
+      bar.remove(); try { sessionStorage.setItem("eg-welcome-closed", "1"); } catch (e) {}
+    });
+    if (window.matchMedia && window.matchMedia("(max-width:520px)").matches) {
+      bar.style.flexWrap = "wrap"; bar.firstChild.style.flexBasis = "calc(100% - 40px)";
+      bar.lastChild.style.order = "-1"; bar.lastChild.style.position = "absolute"; bar.lastChild.style.top = "8px"; bar.lastChild.style.right = "8px";
+      bar.children[1].style.flex = "1"; bar.children[1].style.textAlign = "center";
+    }
+    document.body.appendChild(bar);
+  }
+
+  function start() { render(); welcomeBanner(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();
