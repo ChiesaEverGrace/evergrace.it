@@ -171,7 +171,7 @@ footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--rule);font-fa
         <div class="slats" aria-hidden="true"></div>
         <div class="player" data-player hidden>
           <div class="frame"><iframe data-embed title="Ultima predicazione" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <p class="cap">L'ultima predicazione dal nostro canale YouTube. <a data-href="youtube" target="_blank" rel="noopener">Guarda tutte le predicazioni →</a></p>
+          <p class="cap">L'ultima predicazione, aggiornata in automatico. <a href="https://www.youtube.com/playlist?list=PLffFyvCrVSu4" target="_blank" rel="noopener">Tutte le predicazioni →</a> · <a href="https://www.youtube.com/playlist?list=PLa3I99N003qw" target="_blank" rel="noopener">Corso sui Galati →</a></p>
         </div>
         <ul class="cards">
           <li data-link="youtube">
@@ -247,7 +247,7 @@ footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--rule);font-fa
         <div class="slats" aria-hidden="true"></div>
         <div class="player" data-player hidden>
           <div class="frame"><iframe data-embed title="Latest message" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <p class="cap">The latest message from our YouTube channel. <a data-href="youtube" target="_blank" rel="noopener">Watch all the messages →</a></p>
+          <p class="cap">The latest sermon, updated automatically. <a href="https://www.youtube.com/playlist?list=PLffFyvCrVSu4" target="_blank" rel="noopener">All sermons →</a> · <a href="https://www.youtube.com/playlist?list=PLa3I99N003qw" target="_blank" rel="noopener">Galatians class →</a></p>
         </div>
         <ul class="cards">
           <li data-link="youtube">
@@ -333,9 +333,9 @@ footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--rule);font-fa
   var LATEST_VIDEO = "";   // e.g. dQw4w9WgXcQ — overrides CHANNEL_ID when set
   /* The channel has no public videos yet, and an empty uploads playlist renders
      as a YouTube error box. Flip this to true once the first sermon is posted. */
-  var PLAYER_LIVE  = false;
+  var PLAYER_LIVE  = true;
   // Hide the "first messages from 25 October" note once sermons are up.
-  var SHOW_COMING_SOON = true;
+  var SHOW_COMING_SOON = false;
 
   var lang = "it";
   try { var s = localStorage.getItem("manna-lang"); if (s === "en" || s === "it") lang = s; } catch(e) {}
@@ -354,7 +354,7 @@ footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--rule);font-fa
     : LATEST_VIDEO
     ? "https://www.youtube-nocookie.com/embed/" + LATEST_VIDEO + "?rel=0"
     : (/^UC[\w-]{20,}$/.test(CHANNEL_ID)
-        ? "https://www.youtube-nocookie.com/embed/videoseries?list=UU" + CHANNEL_ID.slice(2) + "&rel=0"
+        ? "https://www.youtube-nocookie.com/embed/videoseries?list=PLffFyvCrVSu4&rel=0"
         : "");
   if (src) {
     document.querySelectorAll("[data-embed]").forEach(function(f){ f.src = src; });

@@ -99,6 +99,7 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,4.8vw,34px);l
 .tiles a:hover b{color:var(--accent)}
 
 /* ---- Video row ---- */
+.player{margin:0 0 20px}.player .frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--panel);border-radius:10px;overflow:hidden}.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vid-links{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0}
 .vids{display:grid;gap:14px;margin:0 0 22px;padding:0;list-style:none}
 .vids a{display:flex;gap:16px;align-items:center;background:var(--panel);border-radius:10px;padding:14px 16px;text-decoration:none}
 .thumb{flex:none;width:96px;aspect-ratio:16/9;border-radius:6px;background:var(--accent);display:grid;place-items:center;color:#F3EFE7;font-size:20px}
@@ -231,10 +232,9 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
   <!-- ============ LATEST VIDEO ============ -->
   <section class="wrap">
     <p class="eyebrow" data-t="vidEyebrow">Da ascoltare</p>
-    <h2 data-t="vidH">Le ultime predicazioni</h2>
-    <ul class="vids" id="vidList"></ul>
-    <p class="empty" id="vidEmpty" data-t="vidEmpty" hidden>Le predicazioni della domenica saranno qui.</p>
-    <a class="more" id="vidSub" target="_blank" rel="noopener" data-t="vidSubscribe" hidden>Iscriviti al canale →</a>
+    <h2 data-t="vidH">L'ultima predicazione</h2>
+    <div class="player"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLffFyvCrVSu4&amp;rel=0" title="Ultima predicazione" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
+    <p class="vid-links"><a class="more" href="https://www.youtube.com/playlist?list=PLffFyvCrVSu4" target="_blank" rel="noopener" data-t="vidAll">Tutte le predicazioni →</a><a class="more" href="https://www.youtube.com/playlist?list=PLa3I99N003qw" target="_blank" rel="noopener" data-t="vidGal">Corso sui Galati →</a><a class="more" id="vidSub" target="_blank" rel="noopener" data-t="vidSubscribe">Iscriviti al canale →</a></p>
   </section>
 
   <!-- ============ THE WEEK ============ -->
@@ -341,9 +341,9 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
       tile2b:"Chi siamo", tile2s:"Chi siamo, cosa crediamo e perché siamo a Messina.",
       tile3b:"Manna per Oggi", tile3s:"Il devozionale quotidiano.",
       tile4b:"Media", tile4s:"Predicazioni, letture e dove seguirci.",
-      vidEyebrow:"Da ascoltare", vidH:"Le ultime predicazioni",
+      vidEyebrow:"Da ascoltare", vidH:"L'ultima predicazione",
       vidEmpty:"Le predicazioni della domenica saranno qui.",
-      vidSubscribe:"Iscriviti al canale →",
+      vidSubscribe:"Iscriviti al canale →", vidAll:"Tutte le predicazioni →", vidGal:"Corso sui Galati →",
       weekEyebrow:"La settimana", weekH:"Quando ci troviamo",
       w1when:"Domenica", w1b:"Culto · 11:00",
       w1s:"A Papardo, Messina. Adorazione, una predicazione dalla Bibbia e un rinfresco alla fine.",
@@ -380,9 +380,9 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
       tile2b:"About us", tile2s:"Who we are, what we believe, and why we're in Messina.",
       tile3b:"Manna For Today", tile3s:"The daily devotional.",
       tile4b:"Media", tile4s:"Preaching, reading, and where to follow along.",
-      vidEyebrow:"Listen", vidH:"Latest messages",
+      vidEyebrow:"Listen", vidH:"Latest sermon",
       vidEmpty:"Sunday messages will be here.",
-      vidSubscribe:"Subscribe to the channel →",
+      vidSubscribe:"Subscribe to the channel →", vidAll:"All sermons →", vidGal:"Galatians class →",
       weekEyebrow:"The week", weekH:"When we meet",
       w1when:"Sunday", w1b:"Service · 11 am",
       w1s:"In Papardo, Messina. Worship, a message from the Bible, and refreshments afterwards.",
@@ -415,15 +415,8 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
   document.querySelectorAll("[data-link]").forEach(function(el){ if (!LINKS[el.dataset.link]) el.dataset.empty = "1"; });
 
   function videos(){
-    var list = document.getElementById("vidList"), empty = document.getElementById("vidEmpty"), sub = document.getElementById("vidSub");
-    list.innerHTML = VIDEOS.map(function(v){
-      return '<li><a href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">' +
-             '<span class="thumb" aria-hidden="true">▶</span>' +
-             '<span><b>' + (v[lang] || v.it) + '</b><small>' + (v.when || "") + '</small></span></a></li>';
-    }).join("");
-    empty.hidden = VIDEOS.length > 0;
-    sub.hidden = !LINKS.youtube;
-    if (LINKS.youtube) sub.href = LINKS.youtube;
+    var sub = document.getElementById("vidSub");
+    if (LINKS.youtube) sub.href = LINKS.youtube; else sub.hidden = true;
   }
 
   function countdown(){
