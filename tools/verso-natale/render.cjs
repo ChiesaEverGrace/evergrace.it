@@ -13,12 +13,25 @@ fs.mkdirSync(out, { recursive: true });
 const font = (p) => "file://" + path.join(DIR, "node_modules/@fontsource", p);
 const logo = "file://" + path.join(ROOT, "logo.png");
 
+// A snippet of the verse for the card: the whole verse when it is short, otherwise cut
+// at the last clause break (, ; : … !) before MAX characters, with an ellipsis.
+// A day can override it with "snip_it" / "snip_en" in data.json.
+const MAX = 96;
+function snip(v) {
+  const open = v[0], close = v[v.length - 1], body = v.slice(1, -1).trim();
+  if (body.length <= MAX) return v;
+  const head = body.slice(0, MAX);
+  const cut = Math.max(...[",", ";", ":", "…", "!", "."].map((c) => head.lastIndexOf(c)));
+  const kept = (cut > 30 ? head.slice(0, cut) : head.slice(0, head.lastIndexOf(" "))).replace(/[\s,;:.!…]+$/, "");
+  return open + kept + "…" + close;
+}
+const snipIt = d.snip_it || snip(d.verse_it), snipEn = d.snip_en || snip(d.verse_en);
+
 function page(lang) {
   const it = lang !== "en", en = lang !== "it";
   const kick = lang === "it" ? "Verso Natale" : lang === "en" ? "Toward Christmas" : "Verso Natale · Toward Christmas";
   const of = lang === "en" ? "of 14" : "di 14";
   const scene = lang === "en" ? d.scene_en : d.scene_it;
-  const ref = lang === "en" ? d.ref_en : d.ref_it;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Lora;font-weight:400;src:url(${font("lora/files/lora-latin-400-normal.woff2")})}
 @font-face{font-family:Lora;font-weight:400;font-style:italic;src:url(${font("lora/files/lora-latin-400-italic.woff2")})}
@@ -40,10 +53,12 @@ h1 em{color:#2E5A47}
 .l2{font-family:Lora,serif;font-size:42px;line-height:1.3;margin-top:36px}
 .en{font-family:Lora,serif;font-style:italic;font-size:34px;line-height:1.35;color:#4A4F52;margin-top:40px}
 .en em{font-style:italic}
+.verse{font-family:Lora,serif;font-style:italic;font-size:${lang === "bi" ? 29 : 32}px;line-height:1.4;color:#2E5A47;border-left:4px solid #B23A2E;padding-left:28px;margin-bottom:44px}
+.verse span{display:block;font-style:normal;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#6B6F72;margin-top:10px}
+.verse + .verse{margin-top:-24px}
 .foot{display:flex;align-items:center;gap:20px;border-top:2px solid #DCD4C6;padding-top:30px;font-size:24px;color:#4A4F52}
 .foot img{width:64px;height:64px}
 .foot b{font-family:Lora,serif;font-weight:500;font-size:28px;color:#1F2326;display:block}
-.ref{margin-left:auto;font-family:Lora,serif;font-size:30px;color:#2B5870}
 </style></head><body><div class="card">
 <div class="top"><span class="kick">${kick}</span><span class="day"><b>${d.day}</b>${of}</span></div>
 <div class="grow"></div><div class="bar"></div>
@@ -51,7 +66,9 @@ h1 em{color:#2E5A47}
 ${it ? `<h1>${d.head_it}</h1><p class="l2">${d.line_it}</p>` : `<h1>${d.head_en}</h1><p class="l2">${d.line_en}</p>`}
 ${lang === "bi" ? `<p class="en">${d.head_en.replace(/<\/?em>/g, "")} ${d.line_en}</p>` : ""}
 <div class="grow"></div>
-<div class="foot"><img src="${logo}"><span><b>Chiesa EverGrace</b>evergrace.it</span><span class="ref">${ref}</span></div>
+${it ? `<p class="verse">${snipIt}<span>${d.ref_it}</span></p>` : ""}
+${en && lang === "en" ? `<p class="verse">${snipEn}<span>${d.ref_en}</span></p>` : ""}
+<div class="foot"><img src="${logo}"><span><b>Chiesa EverGrace</b>evergrace.it</span></div>
 </div></body></html>`;
 }
 
