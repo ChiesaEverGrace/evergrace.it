@@ -122,9 +122,9 @@ const captions = {
     fs.unlinkSync(f);
   }
   if (STYLES.length === 3) {
-    // Side-by-side sheet of the three options (Threads card), labelled A / B / C, for the morning pick.
+    // Side-by-side sheet of the three options (English card), labelled A / B / C, for the morning pick.
     const names = { a: "A · Crema", b: "B · Notte", c: "C · Luce" };
-    const cells = STYLES.map((st) => `<figure><img src="file://${path.join(out, `verso-natale-${d.day}-bi${st === "a" ? "" : "-" + st}.jpg`)}"><figcaption>${names[st]}</figcaption></figure>`).join("");
+    const cells = STYLES.map((st) => `<figure><img src="file://${path.join(out, `verso-natale-${d.day}-en${st === "a" ? "" : "-" + st}.jpg`)}"><figcaption>${names[st]}</figcaption></figure>`).join("");
     const f = path.join(out, "_sheet.html");
     fs.writeFileSync(f, `<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Plex;font-weight:500;src:url(${font("ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2")})}
 *{margin:0;box-sizing:border-box}body{width:1680px;height:780px;background:#E9E4DA;display:flex;gap:30px;padding:30px;font-family:Plex,sans-serif}
