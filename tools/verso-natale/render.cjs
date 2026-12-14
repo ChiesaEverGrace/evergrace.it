@@ -1,19 +1,24 @@
 // Verso Natale cards. Usage (from the repo root):
 //   (cd tools/verso-natale && npm i --no-save @fontsource/lora @fontsource/ibm-plex-sans)
-//   node tools/verso-natale/render.cjs <day 1-14> <out dir>
-// Writes <out>/verso-natale-<day>-bi.jpg (Threads: Italian + English),
-// -it.jpg (Chiesa EverGrace Instagram) and -en.jpg (personal Instagram), plus captions.json.
+//   node tools/verso-natale/render.cjs <day 1-14> <out dir> [style]
+// style: a (Crema, default) · b (Notte) · c (Luce) · all (renders all three)
+// Writes <out>/verso-natale-<day>-<lang>[-<style>].jpg — lang bi (Threads: Italian + English),
+// it (Chiesa EverGrace Instagram), en (personal Instagram) — plus captions.json.
+// Style a keeps the plain file names (verso-natale-<day>-bi.jpg); b and c add "-b"/"-c".
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const DIR = __dirname, ROOT = path.resolve(DIR, "../..");
 const day = +process.argv[2], out = path.resolve(process.argv[3] || ".");
+const styleArg = (process.argv[4] || "a").toLowerCase();
+const STYLES = styleArg === "all" ? ["a", "b", "c"] : [styleArg];
+if (STYLES.some((x) => !"abc".includes(x) || x.length !== 1)) throw new Error("style must be a, b, c or all");
 const d = JSON.parse(fs.readFileSync(path.join(DIR, "data.json"), "utf8")).find((x) => x.day === day);
 if (!d) throw new Error("no day " + day);
 fs.mkdirSync(out, { recursive: true });
 const font = (p) => "file://" + path.join(DIR, "node_modules/@fontsource", p);
 const logo = "file://" + path.join(ROOT, "logo.png");
 
-function page(lang) {
+function page(lang, style) {
   const it = lang !== "en", en = lang !== "it";
   const kick = lang === "it" ? "Verso Natale" : lang === "en" ? "Toward Christmas" : "Verso Natale · Toward Christmas";
   const of = lang === "en" ? "of 14" : "di 14";
@@ -44,7 +49,8 @@ h1 em{color:#2E5A47}
 .foot img{width:64px;height:64px}
 .foot b{font-family:Lora,serif;font-weight:500;font-size:28px;color:#1F2326;display:block}
 .ref{margin-left:auto;font-family:Lora,serif;font-size:30px;color:#2B5870}
-</style></head><body><div class="card">
+${style === "b" ? THEME_B : style === "c" ? THEME_C(lang) : ""}
+</style></head><body>${style === "b" ? STARS : ""}<div class="card">
 <div class="top"><span class="kick">${kick}</span><span class="day"><b>${d.day}</b>${of}</span></div>
 <div class="grow"></div><div class="bar"></div>
 <p class="scene">${scene}</p>
@@ -54,6 +60,46 @@ ${lang === "bi" ? `<p class="en">${d.head_en.replace(/<\/?em>/g, "")} ${d.line_e
 <div class="foot"><img src="${logo}"><span><b>Chiesa EverGrace</b>evergrace.it</span><span class="ref">${ref}</span></div>
 </div></body></html>`;
 }
+
+// B · Notte: night sky, gold accents, cream type.
+const THEME_B = `
+body{background:radial-gradient(ellipse at 50% 0%,#24395A 0%,#132238 55%,#0C1726 100%);color:#F3EDE0}
+.stars{position:absolute;inset:0;pointer-events:none}
+.card{position:relative}
+.kick{color:#D9B76A}.day{color:#D9B76A}
+.bar{background:#D9B76A;width:70px;height:3px}
+.scene{color:#A9B4C2}
+h1 em{color:#E7C982}
+.l2{color:#E9E2D4}
+.en{color:#B9C1CC}
+.foot{border-top-color:rgba(217,183,106,.35);color:#B9C1CC}
+.foot b{color:#F3EDE0}
+.foot img{background:#F3EDE0;border-radius:50%;padding:6px}
+.ref{color:#D9B76A}`;
+const STARS = (() => {
+  let r = 7, dots = "";
+  const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 70; i++) dots += `<circle cx="${(rnd() * 1080).toFixed(0)}" cy="${(rnd() * 520).toFixed(0)}" r="${(rnd() * 1.8 + .6).toFixed(1)}" fill="#F3EDE0" opacity="${(rnd() * .5 + .2).toFixed(2)}"/>`;
+  dots += `<g transform="translate(890 360)" fill="#E7C982"><path d="M0-46 L7-7 L46 0 L7 7 L0 46 L-7 7 L-46 0 L-7-7Z" opacity=".95"/><circle r="70" fill="#E7C982" opacity=".08"/></g>`;
+  return `<svg class="stars" width="1080" height="1350" viewBox="0 0 1080 1350">${dots}</svg>`;
+})();
+// C · Luce: white, centred, a single red star, large serif.
+const THEME_C = (lang) => `
+body{background:#FFFFFF}
+.card{text-align:center;align-items:stretch;padding:110px 110px 80px}
+.top{justify-content:center;flex-direction:column;gap:18px}
+.kick{color:#B23A2E;letter-spacing:.28em;font-size:22px}
+.day{text-align:center;color:#8A8F93;font-size:22px;letter-spacing:.12em}
+.day b{display:inline;margin-right:.4em;font-size:22px;font-family:Plex,sans-serif;font-weight:500;color:#8A8F93}
+.bar{margin:0 auto 48px;width:0;height:0;background:none;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:0;position:relative}
+.bar::before{content:"\\2726";position:absolute;left:-20px;top:-34px;font-size:40px;color:#B23A2E}
+.scene{color:#8A8F93}
+h1{font-size:${lang === "bi" ? 68 : 80}px}
+h1 em{color:#B23A2E;font-style:italic}
+.l2{color:#33383B}
+.en{color:#6B6F72}
+.foot{border-top:1px solid #E6E1D8;justify-content:center}
+.foot .ref{margin-left:24px}`;
 
 const strip = (s) => s.replace(/<\/?em>/g, "");
 const captions = {
@@ -65,13 +111,30 @@ const captions = {
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
-  for (const lang of ["bi", "it", "en"]) {
-    const f = path.join(out, `_card-${lang}.html`);
-    fs.writeFileSync(f, page(lang));
+  for (const style of STYLES) for (const lang of ["bi", "it", "en"]) {
+    const f = path.join(out, `_card-${lang}-${style}.html`);
+    fs.writeFileSync(f, page(lang, style));
     await p.goto("file://" + f);
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(300);
-    await p.screenshot({ path: path.join(out, `verso-natale-${d.day}-${lang}.jpg`), type: "jpeg", quality: 92 });
+    const suffix = style === "a" ? "" : "-" + style;
+    await p.screenshot({ path: path.join(out, `verso-natale-${d.day}-${lang}${suffix}.jpg`), type: "jpeg", quality: 92 });
+    fs.unlinkSync(f);
+  }
+  if (STYLES.length === 3) {
+    // Side-by-side sheet of the three options (Threads card), labelled A / B / C, for the morning pick.
+    const names = { a: "A · Crema", b: "B · Notte", c: "C · Luce" };
+    const cells = STYLES.map((st) => `<figure><img src="file://${path.join(out, `verso-natale-${d.day}-bi${st === "a" ? "" : "-" + st}.jpg`)}"><figcaption>${names[st]}</figcaption></figure>`).join("");
+    const f = path.join(out, "_sheet.html");
+    fs.writeFileSync(f, `<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Plex;font-weight:500;src:url(${font("ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2")})}
+*{margin:0;box-sizing:border-box}body{width:1680px;height:780px;background:#E9E4DA;display:flex;gap:30px;padding:30px;font-family:Plex,sans-serif}
+figure{flex:1;display:flex;flex-direction:column;gap:16px}img{width:520px;height:650px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+figcaption{font-size:40px;font-weight:500;color:#1F2326;text-align:center}</style>${cells}`);
+    await p.setViewportSize({ width: 1680, height: 780 });
+    await p.goto("file://" + f);
+    await p.evaluate(() => document.fonts.ready);
+    await p.waitForTimeout(300);
+    await p.screenshot({ path: path.join(out, `verso-natale-${d.day}-options.jpg`), type: "jpeg", quality: 88 });
     fs.unlinkSync(f);
   }
   await b.close();
