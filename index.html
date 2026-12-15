@@ -192,14 +192,25 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
 </div>
 
 <!-- ============ HERO ============ -->
+<!-- Both languages are written out in the HTML so search engines and AI crawlers can read
+     the English too. The IT/EN switch shows one [data-lang] block and hides the other. -->
 <header class="hero">
-  <div class="hero-in">
-    <p class="kicker" data-t="heroKicker">Chiesa cristiana evangelica · Messina, Papardo, Villafranca · Sicilia</p>
-    <h1 data-th="heroTitle">La grazia<br><em>cambia tutto.</em></h1>
-    <p class="sub" data-t="heroSub">Bilingue, italiano e inglese.</p>
+  <div class="hero-in" data-lang="it">
+    <p class="kicker">Chiesa cristiana evangelica · Messina, Papardo, Villafranca · Sicilia</p>
+    <h1>La grazia<br><em>cambia tutto.</em></h1>
+    <p class="sub">Bilingue, italiano e inglese.</p>
     <div class="hero-btns">
-      <a class="btn btn-solid" href="#domenica" data-t="heroBtn1">Dove e quando</a>
-      <a class="btn btn-ghost" href="/chi-siamo/" data-t="heroBtn2">Chi siamo</a>
+      <a class="btn btn-solid" href="#domenica">Dove e quando</a>
+      <a class="btn btn-ghost" href="/chi-siamo/">Chi siamo</a>
+    </div>
+  </div>
+  <div class="hero-in" data-lang="en" lang="en" hidden>
+    <p class="kicker">A Non-Denominational Christian church in Messina, Papardo, Villafranca · Sicily</p>
+    <h1>Grace Changes<br><em>Everything.</em></h1>
+    <p class="sub">Bilingual, Italian and English.</p>
+    <div class="hero-btns">
+      <a class="btn btn-solid" href="#domenica">Where and when</a>
+      <a class="btn btn-ghost" href="/chi-siamo/">About us</a>
     </div>
   </div>
 </header>
@@ -208,69 +219,126 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
 <main>
   <!-- ============ FIRST-TIME CALLOUT ============ -->
   <section class="wrap">
-    <a class="firstcall" href="/benvenuto/">
+    <a class="firstcall" href="/benvenuto/" data-lang="it">
       <span class="firstcall-txt">
-        <small data-t="fcKicker">Prima volta qui?</small>
-        <b data-t="fcTitle">Vieni a conoscerci</b>
-        <p data-t="fcText">Raccontaci qualcosa di te e come possiamo pregare per te.</p>
+        <small>Prima volta qui?</small>
+        <b>Vieni a conoscerci</b>
+        <p>Raccontaci qualcosa di te e come possiamo pregare per te.</p>
       </span>
-      <span class="go" data-t="fcBtn">Clicca qui →</span>
+      <span class="go">Clicca qui →</span>
+    </a>
+    <a class="firstcall" href="/benvenuto/" data-lang="en" lang="en" hidden>
+      <span class="firstcall-txt">
+        <small>First time here?</small>
+        <b>Come and meet us</b>
+        <p>Please tell us a little about yourself and how we can pray for you.</p>
+      </span>
+      <span class="go">Click here →</span>
     </a>
   </section>
 
   <!-- ============ QUICK TILES ============ -->
   <section class="wrap">
-    <h2 data-t="tilesH">Inizia da qui</h2>
-    <ul class="tiles">
-      <li><a href="#domenica"><b data-t="tile1b">Domenica</b><span data-t="tile1s">Orario, luogo e come trovarci.</span></a></li>
-      <li><a href="/chi-siamo/"><b data-t="tile2b">Chi siamo</b><span data-t="tile2s">Chi siamo, cosa crediamo e perché siamo a Messina.</span></a></li>
-      <li><a href="/manna/"><b data-t="tile3b">Manna per Oggi</b><span data-t="tile3s">Il devozionale quotidiano.</span></a></li>
-      <li><a href="/media/"><b data-t="tile4b">Media</b><span data-t="tile4s">Predicazioni, letture e dove seguirci.</span></a></li>
-    </ul>
+    <div data-lang="it">
+      <h2>Inizia da qui</h2>
+      <ul class="tiles">
+        <li><a href="#domenica"><b>Domenica</b><span>Orario, luogo e come trovarci.</span></a></li>
+        <li><a href="/chi-siamo/"><b>Chi siamo</b><span>Chi siamo, cosa crediamo e perché siamo a Messina.</span></a></li>
+        <li><a href="/manna/"><b>Manna per Oggi</b><span>Il devozionale quotidiano.</span></a></li>
+        <li><a href="/media/"><b>Media</b><span>Predicazioni, letture e dove seguirci.</span></a></li>
+      </ul>
+    </div>
+    <div data-lang="en" lang="en" hidden>
+      <h2>Start here</h2>
+      <ul class="tiles">
+        <li><a href="#domenica"><b>Sunday</b><span>Time, place and how to find us.</span></a></li>
+        <li><a href="/chi-siamo/"><b>About us</b><span>Who we are, what we believe, and why we're in Messina.</span></a></li>
+        <li><a href="/manna/"><b>Manna For Today</b><span>The daily devotional.</span></a></li>
+        <li><a href="/media/"><b>Media</b><span>Preaching, reading, and where to follow along.</span></a></li>
+      </ul>
+    </div>
   </section>
 
   <!-- ============ LATEST VIDEO ============ -->
   <section class="wrap">
-    <p class="eyebrow" data-t="vidEyebrow">Da ascoltare</p>
-    <h2 data-t="vidH">L'ultima predicazione</h2>
-    <div class="player"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLffFyvCrVSu4&amp;rel=0" title="Ultima predicazione" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
-    <p class="vid-links"><a class="more" href="https://www.youtube.com/playlist?list=PLffFyvCrVSu4" target="_blank" rel="noopener" data-t="vidAll">Tutte le predicazioni →</a><a class="more" href="https://www.youtube.com/playlist?list=PLa3I99N003qw" target="_blank" rel="noopener" data-t="vidGal">Corso sui Galati →</a><a class="more" id="vidSub" target="_blank" rel="noopener" data-t="vidSubscribe">Iscriviti al canale →</a></p>
+    <div data-lang="it">
+      <p class="eyebrow">Da ascoltare</p>
+      <h2>L'ultima predicazione</h2>
+    </div>
+    <div data-lang="en" lang="en" hidden>
+      <p class="eyebrow">Listen</p>
+      <h2>Latest sermon</h2>
+    </div>
+    <div class="player"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLffFyvCrVSu4&amp;rel=0" title="Ultima predicazione / Latest sermon" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
+    <p class="vid-links" data-lang="it"><a class="more" href="https://www.youtube.com/playlist?list=PLffFyvCrVSu4" target="_blank" rel="noopener">Tutte le predicazioni →</a><a class="more" href="https://www.youtube.com/playlist?list=PLa3I99N003qw" target="_blank" rel="noopener">Corso sui Galati →</a><a class="more" data-sub target="_blank" rel="noopener">Iscriviti al canale →</a></p>
+    <p class="vid-links" data-lang="en" lang="en" hidden><a class="more" href="https://www.youtube.com/playlist?list=PLffFyvCrVSu4" target="_blank" rel="noopener">All sermons →</a><a class="more" href="https://www.youtube.com/playlist?list=PLa3I99N003qw" target="_blank" rel="noopener">Galatians class →</a><a class="more" data-sub target="_blank" rel="noopener">Subscribe to the channel →</a></p>
   </section>
 
   <!-- ============ THE WEEK ============ -->
   <section class="wrap" id="domenica">
-    <p class="eyebrow" data-t="weekEyebrow">La settimana</p>
-    <h2 data-t="weekH">Quando ci troviamo</h2>
-    <ul class="week">
-      <li><span class="when" data-t="w1when">Domenica</span><span><b data-t="w1b">Culto · 11:00</b><span data-t="w1s">A Papardo, Messina. Adorazione, una predicazione dalla Bibbia e un rinfresco alla fine.</span></span></li>
-      <li><span class="when" data-t="w2when">Mercoledì</span><span><b data-t="w2b">Incontro · 18:00</b><span data-t="w2s">A Papardo, Messina, nello stesso luogo della domenica.</span></span></li>
-      <li><span class="when" data-t="w3when">Giovedì</span><span><b data-t="w3b">Studio biblico · 18:00</b><span data-th="w3s">A Villafranca Tirrena. Per informazioni <a href="https://chat.whatsapp.com/C10IutuesfqBChnIAslSEq?s=qs&amp;p=i&amp;iam=2" target="_blank" rel="noopener">scrivici su WhatsApp</a>.</span></span></li>
-    </ul>
+    <div data-lang="it">
+      <p class="eyebrow">La settimana</p>
+      <h2>Quando ci troviamo</h2>
+      <ul class="week">
+        <li><span class="when">Domenica</span><span><b>Culto · 11:00</b><span>A Papardo, Messina. Adorazione, una predicazione dalla Bibbia e un rinfresco alla fine.</span></span></li>
+        <li><span class="when">Mercoledì</span><span><b>Incontro · 18:00</b><span>A Papardo, Messina, nello stesso luogo della domenica.</span></span></li>
+        <li><span class="when">Giovedì</span><span><b>Studio biblico · 18:00</b><span>A Villafranca Tirrena. Per informazioni <a href="https://chat.whatsapp.com/C10IutuesfqBChnIAslSEq?s=qs&amp;p=i&amp;iam=2" target="_blank" rel="noopener">scrivici su WhatsApp</a>.</span></span></li>
+      </ul>
+    </div>
+    <div data-lang="en" lang="en" hidden>
+      <p class="eyebrow">The week</p>
+      <h2>When we meet</h2>
+      <ul class="week">
+        <li><span class="when">Sunday</span><span><b>Service · 11 am</b><span>In Papardo, Messina. Worship, a message from the Bible, and refreshments afterwards.</span></span></li>
+        <li><span class="when">Wednesday</span><span><b>Gathering · 6 pm</b><span>In Papardo, Messina, at the same place as Sunday.</span></span></li>
+        <li><span class="when">Thursday</span><span><b>Bible study · 6 pm</b><span>In Villafranca Tirrena. For more information, <a href="https://chat.whatsapp.com/C10IutuesfqBChnIAslSEq?s=qs&amp;p=i&amp;iam=2" target="_blank" rel="noopener">message us on WhatsApp</a>.</span></span></li>
+      </ul>
+    </div>
   </section>
 
   <!-- ============ MISSION ============ -->
   <section class="wrap">
     <div class="mission">
-      <div class="mission-txt">
-        <p class="eyebrow" data-t="missEyebrow">La nostra missione</p>
-        <h2 data-t="missH">Perché siamo qui</h2>
-        <p data-t="missP1">Chiesa EverGrace è una chiesa cristiana evangelica a Messina, fatta di siciliani e di stranieri che qui hanno trovato casa.</p>
-        <p data-t="missP2">Crediamo che la fede nasca dall'ascolto della parola della grazia, e che Dio cambi ancora oggi la vita delle persone — non per un momento, ma per sempre.</p>
-        <a class="more" href="/chi-siamo/" data-t="missBtn">Cosa crediamo →</a>
+      <div class="mission-txt" data-lang="it">
+        <p class="eyebrow">La nostra missione</p>
+        <h2>Perché siamo qui</h2>
+        <p>Chiesa EverGrace è una chiesa cristiana evangelica a Messina, fatta di siciliani e di stranieri che qui hanno trovato casa.</p>
+        <p>Crediamo che la fede nasca dall'ascolto della parola della grazia, e che Dio cambi ancora oggi la vita delle persone — non per un momento, ma per sempre.</p>
+        <a class="more" href="/chi-siamo/">Cosa crediamo →</a>
+      </div>
+      <div class="mission-txt" data-lang="en" lang="en" hidden>
+        <p class="eyebrow">Our mission</p>
+        <h2>Why we're here</h2>
+        <p>Chiesa EverGrace is a non-denominational Christian church in Messina, made up of Sicilians and of foreigners who have made their home here.</p>
+        <p>We hold that faith comes by hearing the word of grace, and that God still changes people's lives today — not for a moment, but forever.</p>
+        <a class="more" href="/chi-siamo/">What we believe →</a>
       </div>
     </div>
   </section>
 
   <!-- ============ LOCATION & CONTACT ============ -->
   <section class="wrap">
-    <p class="eyebrow" data-t="whereEyebrow">Dove siamo</p>
-    <h2 data-t="whereH">Vieni a trovarci</h2>
-    <div class="where">
-      <dl>
-        <dt data-t="whereDt1">Quando</dt><dd data-t="whereDd1">Domenica alle 11:00 e mercoledì alle 18:00 a Papardo · giovedì alle 18:00 studio biblico a Villafranca Tirrena</dd>
-        <dt data-t="whereDt2">Dove</dt><dd data-th="whereDd2">Papardo, Messina — vicino alla fermata dell'autobus Str. Panoramica dello Stretto (n. 2853) · <a href="https://maps.app.goo.gl/syn2B228iD7e22DS7" target="_blank" rel="noopener">Apri la mappa</a> · Per informazioni <a href="https://chat.whatsapp.com/C10IutuesfqBChnIAslSEq?s=qs&amp;p=i&amp;iam=2" target="_blank" rel="noopener" data-goatcounter-click="click-whatsapp">scrivici su WhatsApp</a></dd>
-        <dt data-t="whereDt3">Lingue</dt><dd data-t="whereDd3">Italiano e inglese</dd>
-      </dl>
+    <div data-lang="it">
+      <p class="eyebrow">Dove siamo</p>
+      <h2>Vieni a trovarci</h2>
+      <div class="where">
+        <dl>
+          <dt>Quando</dt><dd>Domenica alle 11:00 e mercoledì alle 18:00 a Papardo · giovedì alle 18:00 studio biblico a Villafranca Tirrena</dd>
+          <dt>Dove</dt><dd>Papardo, Messina — vicino alla fermata dell'autobus Str. Panoramica dello Stretto (n. 2853) · <a href="https://maps.app.goo.gl/syn2B228iD7e22DS7" target="_blank" rel="noopener">Apri la mappa</a> · Per informazioni <a href="https://chat.whatsapp.com/C10IutuesfqBChnIAslSEq?s=qs&amp;p=i&amp;iam=2" target="_blank" rel="noopener" data-goatcounter-click="click-whatsapp">scrivici su WhatsApp</a></dd>
+          <dt>Lingue</dt><dd>Italiano e inglese</dd>
+        </dl>
+      </div>
+    </div>
+    <div data-lang="en" lang="en" hidden>
+      <p class="eyebrow">Where we are</p>
+      <h2>Come and visit</h2>
+      <div class="where">
+        <dl>
+          <dt>When</dt><dd>Sundays at 11 am and Wednesdays at 6 pm in Papardo · Thursdays at 6 pm, Bible study in Villafranca Tirrena</dd>
+          <dt>Where</dt><dd>Papardo, Messina — near the bus stop Str. Panoramica dello Stretto (stop 2853) · <a href="https://maps.app.goo.gl/syn2B228iD7e22DS7" target="_blank" rel="noopener">Open the map</a> · For more information, <a href="https://chat.whatsapp.com/C10IutuesfqBChnIAslSEq?s=qs&amp;p=i&amp;iam=2" target="_blank" rel="noopener" data-goatcounter-click="click-whatsapp">message us on WhatsApp</a></dd>
+          <dt>Languages</dt><dd>Italian and English</dd>
+        </dl>
+      </div>
     </div>
   </section>
 </main>
@@ -320,45 +388,11 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
      EDIT HERE. Empty links hide themselves, so nothing dead shows.
      ---------------------------------------------------------------- */
   var LINKS = (window.EG && window.EG.links) || {};
-  // Latest messages. Add {id:"YOUTUBE_ID", it:"Titolo", en:"Title", when:"26 ottobre 2026"}.
-  var VIDEOS = [
-    { id:"C6IlKygvKxc", it:"Speranza", en:"Hope", when:"25.10.2026" }
-  ];
   var FIRST_SERVICE = "2026-10-25T10:30:00+02:00";
 
   var T = {
     it: {
       navHome:"Home", navManna:"Manna per Oggi", navFirst:"Prima volta qui?", navAbout:"Chi siamo", navMedia:"Media", ctaTop:"Vieni domenica",
-      fcKicker:"Prima volta qui?", fcTitle:"Vieni a conoscerci",
-      fcText:"Raccontaci qualcosa di te e come possiamo pregare per te.",
-      fcBtn:"Clicca qui →",
-      heroKicker:"Chiesa cristiana evangelica · Messina, Papardo, Villafranca · Sicilia",
-      heroTitle:"La grazia<br><em>cambia tutto.</em>",
-      heroSub:"Bilingue, italiano e inglese.",
-      heroBtn1:"Dove e quando", heroBtn2:"Chi siamo",
-      tilesH:"Inizia da qui",
-      tile1b:"Domenica", tile1s:"Orario, luogo e come trovarci.",
-      tile2b:"Chi siamo", tile2s:"Chi siamo, cosa crediamo e perché siamo a Messina.",
-      tile3b:"Manna per Oggi", tile3s:"Il devozionale quotidiano.",
-      tile4b:"Media", tile4s:"Predicazioni, letture e dove seguirci.",
-      vidEyebrow:"Da ascoltare", vidH:"L'ultima predicazione",
-      vidEmpty:"Le predicazioni della domenica saranno qui.",
-      vidSubscribe:"Iscriviti al canale →", vidAll:"Tutte le predicazioni →", vidGal:"Corso sui Galati →",
-      weekEyebrow:"La settimana", weekH:"Quando ci troviamo",
-      w1when:"Domenica", w1b:"Culto · 11:00",
-      w1s:"A Papardo, Messina. Adorazione, una predicazione dalla Bibbia e un rinfresco alla fine.",
-      w2when:"Mercoledì", w2b:"Incontro · 18:00",
-      w2s:"A Papardo, Messina, nello stesso luogo della domenica.",
-      w3when:"Giovedì", w3b:"Studio biblico · 18:00",
-      w3s:"A Villafranca Tirrena. Per informazioni <a href=\"https://chat.whatsapp.com/C10IutuesfqBChnIAslSEq?s=qs&amp;p=i&amp;iam=2\" target=\"_blank\" rel=\"noopener\">scrivici su WhatsApp</a>.",
-      missEyebrow:"La nostra missione", missH:"Perché siamo qui",
-      missP1:"Chiesa EverGrace è una chiesa cristiana evangelica a Messina, fatta di siciliani e di stranieri che qui hanno trovato casa.",
-      missP2:"Crediamo che la fede nasca dall'ascolto della parola della grazia, e che Dio cambi ancora oggi la vita delle persone — non per un momento, ma per sempre.",
-      missBtn:"Cosa crediamo →",
-      whereEyebrow:"Dove siamo", whereH:"Vieni a trovarci",
-      whereDt1:"Quando", whereDd1:"Domenica alle 11:00 e mercoledì alle 18:00 a Papardo · giovedì alle 18:00 studio biblico a Villafranca Tirrena",
-      whereDt2:"Dove", whereDd2:"Papardo, Messina — vicino alla fermata dell'autobus Str. Panoramica dello Stretto (n. 2853) · <a href=\"https://maps.app.goo.gl/syn2B228iD7e22DS7\" target=\"_blank\" rel=\"noopener\">Apri la mappa</a> · Per informazioni <a href=\"https://chat.whatsapp.com/C10IutuesfqBChnIAslSEq?s=qs&p=i&iam=2\" target=\"_blank\" rel=\"noopener\" data-goatcounter-click=\"click-whatsapp\">scrivici su WhatsApp</a>", whereDt3:"Lingue", whereDd3:"Italiano e inglese",
-      whereDt4:"Scrivici", mapBtn:"Apri la mappa",
       fc1:"La chiesa", fc1a:"Cosa crediamo", fc1b:"Culto domenicale",
       fc2:"Media", fc2a:"Un libretto gratuito: “Lascia semplicemente che Dio ti ami”",
       fc3:"Contatti",
@@ -368,36 +402,6 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
     },
     en: {
       navHome:"Home", navManna:"Manna For Today", navFirst:"First time here?", navAbout:"About us", navMedia:"Media", ctaTop:"Join us Sunday",
-      fcKicker:"First time here?", fcTitle:"Come and meet us",
-      fcText:"Please tell us a little about yourself and how we can pray for you.",
-      fcBtn:"Click here →",
-      heroKicker:"A Non-Denominational Christian church in Messina, Papardo, Villafranca · Sicily",
-      heroTitle:"Grace Changes<br><em>Everything.</em>",
-      heroSub:"Bilingual, Italian and English.",
-      heroBtn1:"Where and when", heroBtn2:"About us",
-      tilesH:"Start here",
-      tile1b:"Sunday", tile1s:"Time, place and how to find us.",
-      tile2b:"About us", tile2s:"Who we are, what we believe, and why we're in Messina.",
-      tile3b:"Manna For Today", tile3s:"The daily devotional.",
-      tile4b:"Media", tile4s:"Preaching, reading, and where to follow along.",
-      vidEyebrow:"Listen", vidH:"Latest sermon",
-      vidEmpty:"Sunday messages will be here.",
-      vidSubscribe:"Subscribe to the channel →", vidAll:"All sermons →", vidGal:"Galatians class →",
-      weekEyebrow:"The week", weekH:"When we meet",
-      w1when:"Sunday", w1b:"Service · 11 am",
-      w1s:"In Papardo, Messina. Worship, a message from the Bible, and refreshments afterwards.",
-      w2when:"Wednesday", w2b:"Gathering · 6 pm",
-      w2s:"In Papardo, Messina, at the same place as Sunday.",
-      w3when:"Thursday", w3b:"Bible study · 6 pm",
-      w3s:"In Villafranca Tirrena. For more information, <a href=\"https://chat.whatsapp.com/C10IutuesfqBChnIAslSEq?s=qs&amp;p=i&amp;iam=2\" target=\"_blank\" rel=\"noopener\">message us on WhatsApp</a>.",
-      missEyebrow:"Our mission", missH:"Why we're here",
-      missP1:"Chiesa EverGrace is a non-denominational Christian church in Messina, made up of Sicilians and of foreigners who have made their home here.",
-      missP2:"We hold that faith comes by hearing the word of grace, and that God still changes people's lives today — not for a moment, but forever.",
-      missBtn:"What we believe →",
-      whereEyebrow:"Where we are", whereH:"Come and visit",
-      whereDt1:"When", whereDd1:"Sundays at 11 am and Wednesdays at 6 pm in Papardo · Thursdays at 6 pm, Bible study in Villafranca Tirrena",
-      whereDt2:"Where", whereDd2:"Papardo, Messina — near the bus stop Str. Panoramica dello Stretto (stop 2853) · <a href=\"https://maps.app.goo.gl/syn2B228iD7e22DS7\" target=\"_blank\" rel=\"noopener\">Open the map</a> · For more information, <a href=\"https://chat.whatsapp.com/C10IutuesfqBChnIAslSEq?s=qs&p=i&iam=2\" target=\"_blank\" rel=\"noopener\" data-goatcounter-click=\"click-whatsapp\">message us on WhatsApp</a>", whereDt3:"Languages", whereDd3:"Italian and English",
-      whereDt4:"Write to us", mapBtn:"Open the map",
       fc1:"The church", fc1a:"What we believe", fc1b:"Sunday service",
       fc2:"Media", fc2a:"A Gratis Booklet: “Just Let God Love You”",
       fc3:"Contact",
@@ -415,8 +419,9 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
   document.querySelectorAll("[data-link]").forEach(function(el){ if (!LINKS[el.dataset.link]) el.dataset.empty = "1"; });
 
   function videos(){
-    var sub = document.getElementById("vidSub");
-    if (LINKS.youtube) sub.href = LINKS.youtube; else sub.hidden = true;
+    document.querySelectorAll("[data-sub]").forEach(function(a){
+      if (LINKS.youtube) a.href = LINKS.youtube; else a.remove();
+    });
   }
 
   function countdown(){
@@ -438,6 +443,7 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach(function(el){ if (t[el.dataset.t]) el.textContent = t[el.dataset.t]; });
     document.querySelectorAll("[data-th]").forEach(function(el){ if (t[el.dataset.th]) el.innerHTML = t[el.dataset.th]; });
+    document.querySelectorAll("[data-lang]").forEach(function(el){ el.hidden = el.dataset.lang !== lang; });
     document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.l === lang)); });
     document.querySelectorAll("[data-empty]").forEach(function(el){ el.hidden = true; });
     videos(); countdown();
