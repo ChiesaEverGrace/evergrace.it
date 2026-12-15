@@ -18,12 +18,28 @@ fs.mkdirSync(out, { recursive: true });
 const font = (p) => "file://" + path.join(DIR, "node_modules/@fontsource", p);
 const logo = "file://" + path.join(ROOT, "logo.png");
 
+// A snippet of the verse for the card, shown with its reference above the footer: the whole
+// verse when it is short, otherwise cut at the last clause break (, ; : … ! .) before MAX
+// characters, with an ellipsis. A day can override it with "snip_it" / "snip_en" in data.json.
+// The Threads card (bi) shows the Italian snippet.
+const MAX = 96;
+function snip(v) {
+  const open = v[0], close = v[v.length - 1], body = v.slice(1, -1).trim();
+  if (body.length <= MAX) return v;
+  const head = body.slice(0, MAX);
+  const cut = Math.max(...[",", ";", ":", "…", "!", "."].map((c) => head.lastIndexOf(c)));
+  const kept = (cut > 30 ? head.slice(0, cut) : head.slice(0, head.lastIndexOf(" "))).replace(/[\s,;:.!…]+$/, "");
+  return open + kept + "…" + close;
+}
+const snipIt = d.snip_it || snip(d.verse_it), snipEn = d.snip_en || snip(d.verse_en);
+
 function page(lang, style) {
   const it = lang !== "en", en = lang !== "it";
   const kick = lang === "it" ? "Verso Natale" : lang === "en" ? "Toward Christmas" : "Verso Natale · Toward Christmas";
   const of = lang === "en" ? "of 14" : "di 14";
   const scene = lang === "en" ? d.scene_en : d.scene_it;
   const ref = lang === "en" ? d.ref_en : d.ref_it;
+  const verse = lang === "en" ? snipEn : snipIt;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Lora;font-weight:400;src:url(${font("lora/files/lora-latin-400-normal.woff2")})}
 @font-face{font-family:Lora;font-weight:400;font-style:italic;src:url(${font("lora/files/lora-latin-400-italic.woff2")})}
@@ -48,7 +64,8 @@ h1 em{color:#2E5A47}
 .foot{display:flex;align-items:center;gap:20px;border-top:2px solid #DCD4C6;padding-top:30px;font-size:24px;color:#4A4F52}
 .foot img{width:64px;height:64px}
 .foot b{font-family:Lora,serif;font-weight:500;font-size:28px;color:#1F2326;display:block}
-.ref{margin-left:auto;font-family:Lora,serif;font-size:30px;color:#2B5870}
+.verse{font-family:Lora,serif;font-style:italic;font-size:${lang === "bi" ? 29 : 32}px;line-height:1.4;color:#2E5A47;border-left:4px solid #B23A2E;padding-left:28px;margin-bottom:44px}
+.verse span{display:block;font-family:Plex,sans-serif;font-style:normal;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#6B6F72;margin-top:10px}
 ${style === "b" ? THEME_B : style === "c" ? THEME_C(lang) : ""}
 </style></head><body>${style === "b" ? STARS : ""}<div class="card">
 <div class="top"><span class="kick">${kick}</span><span class="day"><b>${d.day}</b>${of}</span></div>
@@ -57,7 +74,8 @@ ${style === "b" ? THEME_B : style === "c" ? THEME_C(lang) : ""}
 ${it ? `<h1>${d.head_it}</h1><p class="l2">${d.line_it}</p>` : `<h1>${d.head_en}</h1><p class="l2">${d.line_en}</p>`}
 ${lang === "bi" ? `<p class="en">${d.head_en.replace(/<\/?em>/g, "")} ${d.line_en}</p>` : ""}
 <div class="grow"></div>
-<div class="foot"><img src="${logo}"><span><b>Chiesa EverGrace</b>evergrace.it</span><span class="ref">${ref}</span></div>
+<p class="verse">${verse}<span>${ref}</span></p>
+<div class="foot"><img src="${logo}"><span><b>Chiesa EverGrace</b>evergrace.it</span></div>
 </div></body></html>`;
 }
 
@@ -75,7 +93,8 @@ h1 em{color:#E7C982}
 .foot{border-top-color:rgba(217,183,106,.35);color:#B9C1CC}
 .foot b{color:#F3EDE0}
 .foot img{background:#F3EDE0;border-radius:50%;padding:6px}
-.ref{color:#D9B76A}`;
+.verse{color:#E7C982;border-left-color:#D9B76A}
+.verse span{color:#A9B4C2}`;
 const STARS = (() => {
   let r = 7, dots = "";
   const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
@@ -99,7 +118,7 @@ h1 em{color:#B23A2E;font-style:italic}
 .l2{color:#33383B}
 .en{color:#6B6F72}
 .foot{border-top:1px solid #E6E1D8;justify-content:center}
-.foot .ref{margin-left:24px}`;
+.verse{border-left:0;padding-left:0;color:#B23A2E}`;
 
 const strip = (s) => s.replace(/<\/?em>/g, "");
 const captions = {
