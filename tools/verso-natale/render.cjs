@@ -117,7 +117,7 @@ h1{font-size:${lang === "bi" ? 68 : 80}px}
 h1 em{color:#B23A2E;font-style:italic}
 .l2{color:#33383B}
 .en{color:#6B6F72}
-.foot{border-top:1px solid #E6E1D8;justify-content:center}
+.foot{border-top:1px solid #E6E1D8;justify-content:flex-start;text-align:left}
 .verse{border-left:0;padding-left:0;color:#B23A2E}`;
 
 const strip = (s) => s.replace(/<\/?em>/g, "");
