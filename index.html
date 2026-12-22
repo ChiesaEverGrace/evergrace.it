@@ -161,7 +161,11 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
 .firstcall:hover b{color:var(--accent)}
 .firstcall:hover .go{filter:brightness(1.08)}
 @media (prefers-reduced-motion:no-preference){.hero-in,section{animation:in .4s ease-out}@keyframes in{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}}
-.ig{display:flex;justify-content:center}.ig .instagram-media{margin:0 auto!important;min-width:280px!important;max-width:540px!important;width:100%!important}
+.ig{display:flex;justify-content:center}.ig[hidden]{display:none}
+.igcard{width:100%;max-width:400px;background:#fff;border:1px solid #DBDBDB;border-radius:4px;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#262626;text-align:left}
+.igcard header{display:flex;align-items:center;gap:10px;padding:12px 14px}.igcard header img{border-radius:50%}
+.igcard .igimg{display:block;width:100%;height:auto}.igcap{padding:12px 14px 4px;margin:0}
+.igview{display:block;padding:8px 14px 14px;color:#0095F6;font-weight:600;text-decoration:none}.ig .instagram-media{margin:0 auto!important;min-width:280px!important;max-width:540px!important;width:100%!important}
 </style>
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:image:alt" content="Chiesa EverGrace, Messina">
@@ -231,12 +235,23 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
   </section>
 
   <!-- ============ LATEST INSTAGRAM POST ============ -->
-  <!-- To change the post: replace the post code (DhPZoo4AR9A) in both links below. -->
+  <!-- Italian page: the latest @chiesaevergrace post (IT code: DhPZoo4AR9A).
+       English page: the English version of a Verso Natale post, built by tools/ig-latest/set-en.cjs
+       (the English Instagram account is private, so it can't be embedded). An empty data-ig="en" box
+       means the English page shows the Italian post. -->
   <section class="wrap" id="instagram">
     <p class="eyebrow" data-t="igEyebrow">Da Instagram</p>
     <h2 data-t="igH">L'ultimo post</h2>
-    <div class="ig">
+    <div class="ig" data-ig="it">
       <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhPZoo4AR9A/?utm_source=ig_embed" data-instgrm-version="14" data-instgrm-captioned><a href="https://www.instagram.com/p/DhPZoo4AR9A/" target="_blank" rel="noopener">Chiesa EverGrace su Instagram</a></blockquote>
+    </div>
+    <div class="ig" data-ig="en" hidden>
+      <article class="igcard" data-day="11" data-style="c">
+        <header><img src="/logo.png" alt="" width="32" height="32"><b>chiesaevergrace</b></header>
+        <a href="https://www.instagram.com/p/DhPZoo4AR9A/" target="_blank" rel="noopener"><img class="igimg" src="/assets/ig/latest-en.jpg?v=mxysh1m5" alt="Joseph had a plan to quietly walk away. God had a better one. Your plan B doesn't scare God. He speaks in the night too." width="1080" height="1350" loading="lazy"></a>
+        <p class="igcap">&quot;Joseph, son of David, stop fearing to take Mary your wife, for what has been conceived in her is from the Holy Spirit.&quot;<br>Matthew 1:20<br><br>Joseph had a plan to quietly walk away. God had a better one. Your plan B doesn't scare God. He speaks in the night too.<br><br>Toward Christmas · 11/14<br><br>#TowardChristmas #Christmas #Grace #FinishedWork</p>
+        <a class="igview" href="https://www.instagram.com/p/DhPZoo4AR9A/" target="_blank" rel="noopener">View on Instagram →</a>
+      </article>
     </div>
     <p class="vid-links"><a class="more" href="https://www.instagram.com/chiesaevergrace/" target="_blank" rel="noopener" data-t="igFollow">Seguici su Instagram →</a></p>
   </section>
@@ -425,6 +440,15 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
     if (LINKS.youtube) sub.href = LINKS.youtube; else sub.hidden = true;
   }
 
+  // Instagram: the English page shows the English version of the post when there is one.
+  function igPost(){
+    var it = document.querySelector('[data-ig="it"]'), en = document.querySelector('[data-ig="en"]');
+    if (!it) return;
+    var useEn = lang === "en" && en && en.querySelector(".igcard, .instagram-media, iframe");
+    it.hidden = !!useEn; if (en) en.hidden = !useEn;
+    if (window.instgrm) window.instgrm.Embeds.process();
+  }
+
   function countdown(){
     var el = document.querySelector("[data-count]");
     var days = Math.ceil((new Date(FIRST_SERVICE) - new Date()) / 86400000);
@@ -446,7 +470,7 @@ footer{background:var(--panel);border-top:1px solid var(--rule);margin-top:0}
     document.querySelectorAll("[data-th]").forEach(function(el){ if (t[el.dataset.th]) el.innerHTML = t[el.dataset.th]; });
     document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.l === lang)); });
     document.querySelectorAll("[data-empty]").forEach(function(el){ el.hidden = true; });
-    videos(); countdown();
+    videos(); countdown(); igPost();
   }
   document.querySelectorAll(".lang button").forEach(function(b){
     b.addEventListener("click", function(){
