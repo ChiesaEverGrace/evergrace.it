@@ -354,7 +354,7 @@ footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--rule);font-fa
     : LATEST_VIDEO
     ? "https://www.youtube-nocookie.com/embed/" + LATEST_VIDEO + "?rel=0"
     : (/^UC[\w-]{20,}$/.test(CHANNEL_ID)
-        ? "https://www.youtube-nocookie.com/embed/videoseries?list=PLffFyvCrVSu4&rel=0"
+        ? "https://www.youtube-nocookie.com/embed/videoseries?list=UU" + CHANNEL_ID.slice(2) + "&rel=0"
         : "");
   if (src) {
     document.querySelectorAll("[data-embed]").forEach(function(f){ f.src = src; });
